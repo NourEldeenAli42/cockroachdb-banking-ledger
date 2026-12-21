@@ -2,11 +2,6 @@
 
 **Cluster setup, schema, fault-tolerance and concurrency testing, ACID verification**
 
-- **Author:** Nour Eldeen Ali
-- **Institution:** Faculty of Computers and Data Science, Alexandria University
-- **Date:** December 21, 2026
-- **Engine:** CockroachDB CCL v26.4.3 (`go1.26.11`, built 2026/12/09)
-- **Cluster ID:** `4144767a-b955-4e4a-a160-97b6ba5f84a7`
 - **Database:** `bank_db`
 
 This report is a Markdown transcription of the supplied seven-page project report. The reported measurements came from local terminal runs on a 14-inch MacBook Pro (M3). The original PDF binary was not available through the repository upload interface.
@@ -19,13 +14,13 @@ The project implements a double-entry, append-only banking ledger on a local fiv
 
 All nodes were started locally with `--insecure` and joined using `--join=localhost:26257,localhost:26258,localhost:26259`. The cluster was initialized with `cockroach init --insecure --host=localhost:26257`.
 
-| Node | Store | SQL/RPC | DB Console | Startup | Role / outcome |
-| --- | --- | --- | --- | ---: | --- |
-| 1 | `fault-node1` | `localhost:26257` | `http://localhost:8080` | 150.6 s | Initialized cluster; client target during tests |
-| 2 | `fault-node2` | `localhost:26258` | `http://localhost:8081` | 94.5 s | Peer; remained live |
-| 3 | `fault-node3` | `localhost:26259` | `http://localhost:8082` | 79.9 s | Peer; gracefully stopped during Test 1 |
-| 4 | `fault-node5` | `localhost:26261` | `http://localhost:8085` | 55.9 s | Peer; remained live |
-| 5 | `fault-node4` | `localhost:26260` | `http://localhost:8084` | 68.1 s | Peer; remained live |
+| Node | Store | SQL/RPC | DB Console | Role / outcome |
+| --- | --- | --- | --- | --- |
+| 1 | `fault-node1` | `localhost:26257` | `http://localhost:8080` | Initialized cluster; client target during tests |
+| 2 | `fault-node2` | `localhost:26258` | `http://localhost:8081` | Peer; remained live |
+| 3 | `fault-node3` | `localhost:26259` | `http://localhost:8082` | Peer; gracefully stopped during Test 1 |
+| 4 | `fault-node5` | `localhost:26261` | `http://localhost:8085` | Peer; remained live |
+| 5 | `fault-node4` | `localhost:26260` | `http://localhost:8084` | Peer; remained live |
 
 ## 3. Schema and design
 
