@@ -1,0 +1,29 @@
+erDiagram
+    ACCOUNTS ||--o{ TRANSFERS : "source_account_id"
+    ACCOUNTS ||--o{ TRANSFERS : "dest_account_id"
+    ACCOUNTS ||--o{ LEDGER_ENTRIES : "account_id"
+    TRANSFERS ||--|{ LEDGER_ENTRIES : "transfer_id (exactly 2)"
+
+    ACCOUNTS {
+        UUID account_id PK
+        STRING owner_name
+        STRING_3 currency
+        INT8 balance_cents
+        TIMESTAMPTZ created_at
+    }
+    TRANSFERS {
+        UUID transfer_id PK
+        STRING idempotency_key UK
+        UUID source_account_id FK
+        UUID dest_account_id FK
+        INT8 amount_cents "CHECK > 0"
+        STRING status
+        TIMESTAMPTZ created_at
+    }
+    LEDGER_ENTRIES {
+        UUID entry_id PK
+        UUID transfer_id FK
+        UUID account_id FK
+        INT8 amount_cents "signed: debit < 0, credit > 0"
+        TIMESTAMPTZ created_at
+    }
