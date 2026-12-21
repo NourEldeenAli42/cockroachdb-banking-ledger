@@ -127,8 +127,8 @@ cockroach sql --insecure --host=localhost:26257 -f scripts/verify_integrity.sql
 The stress scripts default to the local ports and the reported workload sizes. The concurrency test runs transfer writes. The failover test prompts before gracefully stopping Node 3; it does not restart the node. Run it only against a disposable local cluster and restart Node 3 manually afterward.
 
 ```bash
-./scripts/test_concurrency.sh
-./scripts/test_node_failover.sh
+bash scripts/test_concurrency.sh
+bash scripts/test_node_failover.sh
 ```
 
 Override the client host or concurrency workload using `COCKROACH_HOST`, `WORKERS`, and `TRANSFERS_PER_WORKER`. Failover parameters can be overridden with `CLIENT_HOST`, `NODE3_HOST`, and `DURATION_SECONDS`. Both scripts require the `cockroach` CLI and Bash.
