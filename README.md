@@ -66,7 +66,7 @@ The editable diagram source is [`docs/erd.mmd`](docs/erd.mmd). The supplied rast
 Nodes were started with `--insecure` and a join list containing `localhost:26257`, `localhost:26258`, and `localhost:26259`, then initialized with `cockroach init --insecure --host=localhost:26257`.
 
 | Node | Store directory | SQL/RPC address | DB Console | Reported role/outcome |
-| --- | --- | --- | --- | ---: | --- |
+| --- | --- | --- | --- | --- |
 | 1 | `fault-node1` | `localhost:26257` | `http://localhost:8080` | Initialized cluster; client target during tests |
 | 2 | `fault-node2` | `localhost:26258` | `http://localhost:8081` | Peer; remained live |
 | 3 | `fault-node3` | `localhost:26259` | `http://localhost:8082` | Peer; gracefully stopped during failover test |
