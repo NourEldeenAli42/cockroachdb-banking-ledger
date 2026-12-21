@@ -2,15 +2,7 @@
 
 A double-entry, append-only banking ledger on a local five-node CockroachDB cluster. The project demonstrates node-failure tolerance and ACID/double-entry integrity under concurrent transfer workloads.
 
-- **Author:** Nour Eldeen Ali
-- **Institution:** Faculty of Computers and Data Science, Alexandria University
-- **Date:** December 21, 2026
-- **Environment used for reported measurements:** 14-inch MacBook Pro (M3), macOS
-- **Database engine:** CockroachDB CCL v26.4.3 (`go1.26.11`, built 2026/12/09)
-- **Cluster ID:** `4144767a-b955-4e4a-a160-97b6ba5f84a7`
 - **Database:** `bank_db`
-
-> **Educational use only.** The documented cluster uses `--insecure` and localhost ports. Do not use this configuration for production or expose it to untrusted networks.
 
 ## Project goals
 
@@ -18,7 +10,7 @@ A double-entry, append-only banking ledger on a local five-node CockroachDB clus
 - Write each transfer as one transfer record plus a debit and credit ledger entry.
 - Use unique idempotency keys to make retries safe.
 - Verify that every transfer has exactly two entries and that all ledger entries sum to zero.
-- Exercise the cluster during a graceful shutdown of one node and during a concurrent insertion burst.
+- Test the cluster during a graceful shutdown of one node and during a concurrent insertion burst.
 
 ## Design and invariants
 
@@ -98,7 +90,7 @@ Nodes were started with `--insecure` and a join list containing `localhost:26257
     └── Distributed_Banking_Report.md
 ```
 
-The shell test scripts are reproducible implementations of the documented test procedures. The report attachment's content and measurements are transcribed to Markdown in `report/`; the original PDF binary was not available to the repository file-upload interface.
+The shell test scripts are reproducible implementations of the documented test procedures. The report attachment's content and measurements are transcribed to Markdown in `report/`
 
 ## Quick start
 
