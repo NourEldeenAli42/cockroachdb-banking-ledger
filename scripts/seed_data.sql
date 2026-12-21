@@ -5,10 +5,6 @@
 --
 -- Documented result: 10,000 accounts, 49,997 transfers, 99,994 entries.
 -- Three of 50,000 generated pairs were self-transfers and were filtered out.
---
--- Type-cast correction from the measured run:
--- random() returns FLOAT while array_length(ids, 1) returns INT. Cast the array
--- length to FLOAT and use a floating-point literal (49900.0).
 -- =============================================================================
 
 USE bank_db;

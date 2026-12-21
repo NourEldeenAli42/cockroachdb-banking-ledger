@@ -53,8 +53,6 @@ The seed script creates 10,000 accounts and attempts 50,000 random transfer pair
 | Insert 10,000 accounts with `generate_series` | 389 ms |
 | Transfers and ledger load (`INSERT 0 99994`) | 19.529 s |
 
-The first CTE insert failed with `ERROR: floor(): unsupported binary operator: <float> * <int> (SQLSTATE: 22023)`. `random()` returns a floating-point value while `array_length(ids, 1)` returns an integer. The corrected expression casts the array length to `FLOAT` and uses `49900.0` as the floating-point multiplier bound.
-
 After seeding, the report recorded 10,000 accounts, 49,997 transfers, 99,994 ledger entries, and a ledger sum of zero. Five concurrent background loops ran for 60 seconds; transfers increased to 51,373 (+1,376), and the ledger sum remained zero.
 
 ## 5. Stress test 1: single-node failover

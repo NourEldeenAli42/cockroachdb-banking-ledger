@@ -127,7 +127,7 @@ Override the client host or concurrency workload using `COCKROACH_HOST`, `WORKER
 
 ## Reported seed and test results
 
-Seed results: 10,000 accounts; 49,997 transfers; 99,994 ledger entries; ledger sum zero. The initial attempt at the transfer CTE failed because it multiplied a `FLOAT` by an `INT`; the corrected query casts `array_length(ids, 1)::FLOAT` and uses `49900.0`. Three self-transfers were excluded from 50,000 generated pairs.
+Seed results: 10,000 accounts; 49,997 transfers; 99,994 ledger entries; ledger sum zero. Three self-transfers were excluded from 50,000 generated pairs.
 
 | Checkpoint | Accounts | Transfers | Ledger entries | Sum of ledger cents |
 | --- | ---: | ---: | ---: | ---: |
